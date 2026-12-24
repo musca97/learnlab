@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8c78f6">
+  <meta name="description" content="Impara a usare il computer e Windows 11 con lezioni pratiche, esercizi e giochi.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/learnlab-logo.svg" type="image/svg+xml" sizes="any">
+  <title>LearnLab — imparare facendo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="LearnLab, dashboard">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6.5h11.5A4.5 4.5 0 0 1 24 11v14H12a4 4 0 0 1-4-4V6.5Z"/><path d="M11 11h9M11 15h9M11 19h6"/></svg></span>
+        <span class="brand-name">learn<span>lab</span><small>IMPARA, PROVA, RIESCI</small></span>
+      </a>
+      <div class="nav-label">IL TUO SPAZIO</div>
+      <nav class="main-nav" id="mainNav" aria-label="Navigazione principale">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+        <button class="nav-item" data-page="percorso"><span class="nav-icon">◈</span><span>Corso completo</span><span class="nav-count" id="lessonCount">0</span></button>
+        <button class="nav-item" data-page="laboratori"><span class="nav-icon">⚒</span><span>Laboratori pratici</span></button>
+        <button class="nav-item" data-page="giochi"><span class="nav-icon">✳</span><span>Giochi</span></button>
+        <div class="nav-label nav-label-spaced">IL TUO PROGRESSO</div>
+        <button class="nav-item" data-page="missioni"><span class="nav-icon">⚑</span><span>Missioni</span></button>
+        <button class="nav-item" data-page="statistiche"><span class="nav-icon">▥</span><span>Statistiche</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-nudge"><span class="nudge-spark">✦</span><b>Un passo alla volta</b><p>Ogni nuova abilità ti rende più autonomo.</p><span class="nudge-doodle">✳</span></div>
+        <button class="profile-mini" data-page="profilo"><span class="avatar" id="sideAvatar">L</span><span class="profile-copy"><b id="sideName">Il tuo profilo</b><small id="sideLevel">Nuovo esploratore</small></span><span class="profile-dots">···</span></button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Apri menu">☰</button>
+        <div class="breadcrumb"><span>Il tuo spazio</span><b>/</b><strong id="crumbTitle">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cerca una lezione…" aria-label="Cerca una lezione"><kbd>⌘ K</kbd></label>
+          <button class="install-app-button" id="installApp" hidden>＋ Installa LearnLab</button>
+          <button class="icon-button" id="themeToggle" aria-label="Cambia tema" title="Cambia tema">☼</button>
+          <button class="xp-chip" data-page="statistiche"><span>✦</span><b id="topXp">0</b><small>XP</small></button>
+          <span class="top-avatar" id="topAvatar">L</span>
+        </div>
+      </header>
+      <div class="page-wrap" id="pageContent" aria-live="polite"></div>
+      <footer class="app-footer"><span>© 2026 LearnLab</span><span>Piccoli passi, grandi possibilità <b>✦</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="welcomeModal" hidden>
+    <section class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+      <button class="modal-close" id="closeWelcome" aria-label="Chiudi">×</button>
+      <div class="welcome-visual"><div class="sun-orbit orbit-one"></div><div class="sun-orbit orbit-two"></div><span class="welcome-sun">✦</span><span class="float-shape shape-a">⌨</span><span class="float-shape shape-b">◈</span><span class="float-shape shape-c">✧</span><span class="welcome-plant">✿</span><div class="visual-caption">IL TUO PERCORSO, SU MISURA</div></div>
+      <div class="welcome-content">
+        <div class="step-progress"><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span><small id="stepLabel">Benvenuto · 1 di 4</small></div>
+        <div id="welcomeStep"></div>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+  <script src="enhancements.js"></script>
+  <script src="refinements.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>

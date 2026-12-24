@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "LearnLab — imparare facendo",
+  "short_name": "LearnLab",
+  "description": "Un corso pratico per diventare autonomi con il computer e Windows 11.",
+  "lang": "it-IT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fcfbfe",
+  "theme_color": "#604be0",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/learnlab-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/learnlab-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
