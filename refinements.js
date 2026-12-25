@@ -364,6 +364,42 @@ bindPageActions = function bindPageActionsRefined() {
   });
 };
 
+// Copia dei progressi: si scarica e si ricarica dal profilo. Di un file si tiene solo quello che ha la forma giusta.
+function puliziaCopia(copia) {
+  const d = copia && copia.app === 'LearnLab' && copia.dati;
+  if (!d || typeof d !== 'object' || typeof d.name !== 'string' || !d.name.trim() || !Array.isArray(d.completed)) return null;
+  const num = (x, max) => Number.isFinite(x) && x >= 0 && x <= max ? Math.round(x) : 0;
+  const codici = l => [...new Set((Array.isArray(l) ? l : []).filter(x => typeof x === 'string' && /^[\w-]{1,60}$/.test(x)))].slice(0, 500);
+  const voci = (o, valore) => Object.fromEntries(Object.entries(o && typeof o === 'object' && !Array.isArray(o) ? o : {}).filter(([k]) => /^[\w-]{1,60}$/.test(k)).slice(0, 500).map(([k, v]) => [k, valore(v)]).filter(([, v]) => v));
+  const quando = x => typeof x === 'string' && /^\d{4}-\d\d-\d\d[\dT:.Z+-]{0,20}$/.test(x) ? x : null;
+  return { name: d.name.trim().slice(0, 32), answers: questionData.map((q, i) => Array.isArray(d.answers) && Number.isInteger(d.answers[i]) && q.options[d.answers[i]] ? d.answers[i] : 0),
+    completed: codici(d.completed), xp: num(d.xp, 1e7), missions: codici(d.missions), minutes: num(d.minutes, 1e7), lastLesson: lessons.some(l => l.id === d.lastLesson) ? d.lastLesson : 'computer', date: quando(d.date), typingWpm: num(d.typingWpm, 500), startedAt: quando(d.startedAt) || new Date().toISOString(),
+    wordBest: num(d.wordBest, 1e6), wordBestVersion: 2, gameRewards: voci(d.gameRewards, quando), practiceSteps: voci(d.practiceSteps, v => v === true),
+    reflections: voci(d.reflections, v => v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k, x]) => /^\w{1,30}$/.test(k) && typeof x === 'string').slice(0, 10).map(([k, x]) => [k, x.slice(0, 4000)])) : null) };
+}
+const learnLabBinderCopia = bindPageActions;
+bindPageActions = function bindPageActionsCopia() {
+  learnLabBinderCopia();
+  const posto = document.getElementById('contoPosto'), riquadro = posto && window.ContoLab ? ContoLab.riquadro() : null;
+  if (riquadro) posto.append(riquadro);
+  const scarica = document.querySelector('[data-copia="scarica"]'), ricarica = document.querySelector('[data-copia="ricarica"]'), file = document.getElementById('fileCopia');
+  if (!scarica) return;
+  scarica.onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'LearnLab', dati: profile })], { type: 'application/json' }));
+    a.download = 'learnlab-copia.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    showToast('Copia salvata nella cartella Download.');
+  };
+  ricarica.onclick = () => file.click();
+  file.onchange = async () => {
+    const scelto = file.files[0]; file.value = ''; if (!scelto) return;
+    let nuovo = null; try { nuovo = puliziaCopia(JSON.parse(await scelto.text())); } catch { }
+    if (!nuovo) return showToast('Questo file non è una copia di LearnLab: non ho cambiato niente.');
+    if (!confirm('Metto i progressi della copia al posto di quelli che ci sono adesso?')) return;
+    profile = nuovo; profile.variant = recommend(); profile.level = profile.variant.level; save(); renderPage(); showToast('Copia ricaricata.');
+  };
+};
+
 const learnLabSearch = document.getElementById('searchInput');
 learnLabSearch.addEventListener('input', event => {
   if (!event.target.value.trim() && (activePage === 'percorso' || activePage === 'lezioni')) {
