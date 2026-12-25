@@ -8,6 +8,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/learnlab-logo.svg" type="image/svg+xml" sizes="any">
   <title>LearnLab — imparare facendo</title>
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="LearnLab: il computer, da zero"><meta property="og:description" content="Impari a usare il computer, da zero ad avanzato."><meta property="og:url" content="https://musca97.github.io/learnlab/"><meta property="og:image" content="https://musca97.github.io/learnlab/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="./icons/learnlab-180.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,7 +17,7 @@
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#dashboard" aria-label="LearnLab, dashboard">
         <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6.5h11.5A4.5 4.5 0 0 1 24 11v14H12a4 4 0 0 1-4-4V6.5Z"/><path d="M11 11h9M11 15h9M11 19h6"/></svg></span>
-        <span class="brand-name">learn<span>lab</span><small>IMPARA, PROVA, RIESCI</small></span>
+        <span class="brand-name">learn<span>lab</span><small>IL COMPUTER DA ZERO</small></span>
       </a>
       <div class="nav-label">IL TUO SPAZIO</div>
       <nav class="main-nav" id="mainNav" aria-label="Navigazione principale">
@@ -28,7 +30,7 @@
         <button class="nav-item" data-page="statistiche"><span class="nav-icon">▥</span><span>Statistiche</span></button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="sidebar-nudge"><span class="nudge-spark">✦</span><b>Un passo alla volta</b><p>Ogni nuova abilità ti rende più autonomo.</p><span class="nudge-doodle">✳</span></div>
+        <div class="sidebar-nudge"><span class="nudge-spark">✦</span><b>Un passo alla volta</b><p>Fai una lezione quando hai tempo.</p><span class="nudge-doodle">✳</span></div>
         <button class="profile-mini" data-page="profilo"><span class="avatar" id="sideAvatar">L</span><span class="profile-copy"><b id="sideName">Il tuo profilo</b><small id="sideLevel">Nuovo esploratore</small></span><span class="profile-dots">···</span></button>
       </div>
     </aside>
@@ -45,14 +47,14 @@
         </div>
       </header>
       <div class="page-wrap" id="pageContent" aria-live="polite"></div>
-      <footer class="app-footer"><span>© 2026 LearnLab</span><span>Piccoli passi, grandi possibilità <b>✦</b></span></footer>
+      <footer class="app-footer"><span>© 2026 LearnLab</span><span>Il computer da zero <b>✦</b></span></footer>
     </main>
   </div>
 
   <div class="modal-backdrop" id="welcomeModal" hidden>
     <section class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
       <button class="modal-close" id="closeWelcome" aria-label="Chiudi">×</button>
-      <div class="welcome-visual"><div class="sun-orbit orbit-one"></div><div class="sun-orbit orbit-two"></div><span class="welcome-sun">✦</span><span class="float-shape shape-a">⌨</span><span class="float-shape shape-b">◈</span><span class="float-shape shape-c">✧</span><span class="welcome-plant">✿</span><div class="visual-caption">IL TUO PERCORSO, SU MISURA</div></div>
+      <div class="welcome-visual"><div class="sun-orbit orbit-one"></div><div class="sun-orbit orbit-two"></div><span class="welcome-sun">✦</span><span class="float-shape shape-a">⌨</span><span class="float-shape shape-b">◈</span><span class="float-shape shape-c">✧</span><span class="welcome-plant">✿</span><div class="visual-caption">UN CORSO PER TE</div></div>
       <div class="welcome-content">
         <div class="step-progress"><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span><small id="stepLabel">Benvenuto · 1 di 4</small></div>
         <div id="welcomeStep"></div>
@@ -65,5 +67,6 @@
   <script src="refinements.js"></script>
   <script src="pwa.js"></script>
 <script src="facile.js" defer></script>
+<script>/* prezzi e prova gratuita stanno nella suite, solo online */if(/github\.io$/.test(location.hostname)||window.PROVA_CASSA)['prezzi','piu'].forEach(function(f){var s=document.createElement('script');s.src='/lab/comune/'+f+'.js';s.async=false;s.dataset.app='LearnLab';s.dataset.chiavi='';document.head.append(s)})</script>
 </body>
 </html>

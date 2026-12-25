@@ -1,6 +1,6 @@
 // Rete prima, copia salvata se manca la rete: cosi gli aggiornamenti arrivano sempre.
 const CACHE_PREFIX = 'learnlab-';
-const CACHE_NAME = 'learnlab-shell-v5';
+const CACHE_NAME = 'learnlab-shell-v6';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -13,7 +13,8 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './icons/learnlab-192.svg',
   './icons/learnlab-512.svg',
-  './icons/learnlab-logo.svg'
+  './icons/learnlab-logo.svg',
+  './manifesto.svg'
 ];
 
 self.addEventListener('install', event => {

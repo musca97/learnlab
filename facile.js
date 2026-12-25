@@ -32,3 +32,15 @@
   });
   applica();
 })();
+
+/* Il tasto Indietro del telefono torna alla schermata prima invece di uscire. leggi() fotografa la schermata, rimetti(foto) la ridisegna; restituisce la funzione da chiamare prima di cambiare schermata. */
+function tornaIndietro(leggi, rimetti) {
+  const pila = [], base = (history.state && history.state.passo) || 0;
+  addEventListener('popstate', e => { const n = ((e.state && e.state.passo) || 0) - base; if (n >= pila.length) return; const v = pila[Math.max(0, n)]; pila.length = Math.max(0, n); rimetti(v || null); });
+  return () => { pila.push(leggi()); try { history.pushState({ passo: base + pila.length }, ''); } catch { pila.pop(); } };
+}
+(function () {
+  const disegnaPagina = renderPage; let ora = null, torno = false;
+  const segna = tornaIndietro(() => ora, v => { torno = true; [activePage, activeLesson] = v || ['dashboard', null]; renderPage(); torno = false; scrollTo(0, 0); });
+  renderPage = function () { if (profile && ora && !torno && (ora[0] !== activePage || ora[1] !== activeLesson)) segna(); disegnaPagina.apply(this, arguments); if (profile) ora = [activePage, activeLesson]; };
+})();
