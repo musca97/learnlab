@@ -1,72 +1,50 @@
-<!doctype html>
-<html lang="it">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#8c78f6">
-  <meta name="description" content="Impara a usare il computer e Windows 11 con lezioni pratiche, esercizi e giochi.">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/learnlab-logo.svg" type="image/svg+xml" sizes="any">
-  <title>LearnLab — imparare facendo</title>
-<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="LearnLab: il computer, da zero"><meta property="og:description" content="Impari a usare il computer, da zero ad avanzato."><meta property="og:url" content="https://musca97.github.io/learnlab/"><meta property="og:image" content="https://musca97.github.io/learnlab/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="./icons/learnlab-180.png">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div id="app" class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#dashboard" aria-label="LearnLab, dashboard">
-        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6.5h11.5A4.5 4.5 0 0 1 24 11v14H12a4 4 0 0 1-4-4V6.5Z"/><path d="M11 11h9M11 15h9M11 19h6"/></svg></span>
-        <span class="brand-name">learn<span>lab</span><small>IL COMPUTER DA ZERO</small></span>
-      </a>
-      <div class="nav-label">IL TUO SPAZIO</div>
-      <nav class="main-nav" id="mainNav" aria-label="Navigazione principale">
-        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
-        <button class="nav-item" data-page="percorso"><span class="nav-icon">◈</span><span>Corso completo</span><span class="nav-count" id="lessonCount">0</span></button>
-        <button class="nav-item" data-page="laboratori"><span class="nav-icon">⚒</span><span>Laboratori pratici</span></button>
-        <button class="nav-item" data-page="giochi"><span class="nav-icon">✳</span><span>Giochi</span></button>
-        <div class="nav-label nav-label-spaced">IL TUO PROGRESSO</div>
-        <button class="nav-item" data-page="missioni"><span class="nav-icon">⚑</span><span>Missioni</span></button>
-        <button class="nav-item" data-page="statistiche"><span class="nav-icon">▥</span><span>Statistiche</span></button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="sidebar-nudge"><span class="nudge-spark">✦</span><b>Un passo alla volta</b><p>Fai una lezione quando hai tempo.</p><span class="nudge-doodle">✳</span></div>
-        <button class="profile-mini" data-page="profilo"><span class="avatar" id="sideAvatar">L</span><span class="profile-copy"><b id="sideName">Il tuo profilo</b><small id="sideLevel">Nuovo esploratore</small></span><span class="profile-dots">···</span></button>
-      </div>
-    </aside>
-    <main class="main-area">
-      <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="Apri menu">☰</button>
-        <div class="breadcrumb"><span>Il tuo spazio</span><b>/</b><strong id="crumbTitle">Dashboard</strong></div>
-        <div class="topbar-actions">
-          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cerca una lezione…" aria-label="Cerca una lezione"><kbd>Ctrl K</kbd></label>
-          <button class="install-app-button" id="installApp" hidden>＋ Installa LearnLab</button>
-          <button class="icon-button" id="themeToggle" aria-label="Cambia tema" title="Cambia tema">☼</button>
-          <button class="xp-chip" data-page="statistiche"><span>✦</span><b id="topXp">0</b><small>XP</small></button>
-          <span class="top-avatar" id="topAvatar">L</span>
-        </div>
-      </header>
-      <div class="page-wrap" id="pageContent" aria-live="polite"></div>
-      <footer class="app-footer"><span>© 2026 LearnLab</span><span>Il computer da zero <b>✦</b></span></footer>
-    </main>
-  </div>
-
-  <div class="modal-backdrop" id="welcomeModal" hidden>
-    <section class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
-      <button class="modal-close" id="closeWelcome" aria-label="Chiudi">×</button>
-      <div class="welcome-visual"><div class="sun-orbit orbit-one"></div><div class="sun-orbit orbit-two"></div><span class="welcome-sun">✦</span><span class="float-shape shape-a">⌨</span><span class="float-shape shape-b">◈</span><span class="float-shape shape-c">✧</span><span class="welcome-plant">✿</span><div class="visual-caption">UN CORSO PER TE</div></div>
-      <div class="welcome-content">
-        <div class="step-progress"><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span><small id="stepLabel">Benvenuto · 1 di 4</small></div>
-        <div id="welcomeStep"></div>
-      </div>
-    </section>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
-  <script src="enhancements.js"></script>
-  <script src="refinements.js"></script>
-  <script src="pwa.js"></script>
-<script src="facile.js" defer></script>
-<script>/* prezzi, prova gratuita e account stanno nella suite, solo online */if(/github\.io$/.test(location.hostname)||window.PROVA_CASSA)['prezzi','piu','conto','conto-lab','info'].forEach(function(f){var s=document.createElement('script');s.src='/lab/comune/'+f+'.js';s.async=false;s.dataset.app='LearnLab';s.dataset.chiavi='';document.head.append(s)})</script>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ci siamo spostati</title><meta name="description" content="Le app di Suite Lab ora hanno un nuovo indirizzo."><meta name="theme-color" content="#2fc0b0">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;color:#07211f;background:radial-gradient(circle at 15px 15px,#1b9485 0 2.8px,transparent 3.4px) 0 0/30px 30px #2fc0b0;font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(600px,100%);background:#fff;border-radius:10px;padding:30px 24px 28px;box-shadow:0 24px 50px -18px rgba(3,40,36,.6)}
+h1{font:800 clamp(2.3rem,11vw,3.8rem)/.95 "Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:-.015em;margin:0 0 16px}p{margin:0 0 16px}
+#vai{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border:0;border-radius:8px;background:#07211f;color:#fff;font:700 1.25rem "Segoe UI",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#vai:focus-visible{outline:4px solid #e08a00;outline-offset:3px}.ind{text-align:center;font-weight:700;margin:10px 0 22px;overflow-wrap:anywhere}
+h2{font-size:1.1rem;margin:0 0 4px}.poi{border-top:2px solid #d5dfe1;padding-top:18px}.poi p:last-child,#esito{margin-bottom:0}
+@media(prefers-color-scheme:dark){main{background:#141c1e;color:#eef3f3}#vai{background:#2fc0b0;color:#07211f}.poi{border-color:#37454a}}
+</style></head><body><main>
+<h1>Ci siamo spostati</h1>
+<p>Le app ora stanno sul nuovo sito di SkillllLab. Tocca il pulsante: arrivi nello stesso punto, sul nuovo indirizzo.</p>
+<a id="vai" href="https://skilllllab.github.io/lab/">Vai al nuovo sito</a>
+<p class="ind" id="ind">skilllllab.github.io/lab</p>
+<p id="dati" hidden>Quello che avevi salvato qui viene con te.</p>
+<div class="poi"><h2>Avevi l'icona sul telefono?</h2><p>Toglila e metti quella nuova: appena arrivi ti spieghiamo come installare l'app.</p></div>
+<p id="esito" role="status"></p>
+</main><script>
+'use strict';
+/* Porta i dati salvati dal vecchio al nuovo indirizzo. Passano nella parte dell'indirizzo dopo il #, che resta sul dispositivo e non arriva a nessun server.
+   Chiavi delle AI e accessi agli account non partono: si rimettono a mano. */
+const NUOVO = 'https://skilllllab.github.io', MAX = 900000, FUORI = /^(lab\.ai\.|routerlab_(gemini|api)|sb-|shopify|supabase|demo-)|token|api[_-]?key/i;
+const via = location.pathname.replace(/index\.html$/, '') + location.search, resto = location.hash;
+const vai = document.getElementById('vai'), diretto = NUOVO + via + resto;
+vai.href = diretto; document.getElementById('ind').textContent = (NUOVO + via).replace(/^https?:\/\//, '').replace(/\/$/, '').slice(0, 80);
+const dati = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!FUORI.test(k)) dati[k] = localStorage.getItem(k); } } catch (e) {}
+const ci = Object.keys(dati).length > 0; document.getElementById('dati').hidden = !ci;
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+async function pacco() {
+  const t = new TextEncoder().encode(JSON.stringify(dati));
+  if (window.CompressionStream) { const r = new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))); return 'g' + b64(new Uint8Array(await r.arrayBuffer())); }
+  return 'p' + b64(t);
+}
+/* si prepara subito, così al tocco si parte senza aspettare */
+let pronto = '', fine = !ci; const preparo = ci ? pacco().then(p => { pronto = p; }).catch(() => {}).then(() => { fine = true; }) : Promise.resolve();
+vai.addEventListener('click', async e => {
+  if (!ci || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (!fine) await preparo;
+  if (!pronto) { location.href = diretto; return; }
+  const arrivo = NUOVO + '/lab/arriva.html#v=' + encodeURIComponent(via + resto);
+  if (pronto.length <= MAX) { location.href = arrivo + '&d=' + pronto; return; }
+  /* tanti dati: si apre il nuovo sito in un'altra scheda e gli si passano a mano */
+  const w = window.open(arrivo + '&m=1'); if (!w) { document.getElementById('esito').textContent = 'Il browser ha bloccato la nuova pagina. Permetti di aprirla e tocca di nuovo il pulsante.'; return; }
+  const dai = x => { if (x.origin === NUOVO && x.source === w && x.data === 'pronto') { w.postMessage({ trasloco: pronto }, NUOVO); removeEventListener('message', dai); document.getElementById('esito').textContent = 'Il nuovo sito è nell\'altra scheda. Questa si può chiudere.'; } }; addEventListener('message', dai);
+});
+/* il vecchio programma che teneva le copie senza internet non serve più */
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(l => l.forEach(r => r.unregister())).catch(() => {});
+</script></body></html>
