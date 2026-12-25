@@ -260,10 +260,10 @@ answerSort = function answerSortRefined(folder) {
   if (folder === expected) {
     sortScore += 1;
     feedback.textContent = `Esatto: ${name} è facile da ritrovare in “${expected}”.`;
-    feedback.style.color = '#42a679';
+    feedback.style.color = 'var(--ok)';
   } else {
     feedback.textContent = `Quasi: per ${name}, “${expected}” è la cartella più adatta.`;
-    feedback.style.color = '#d07878';
+    feedback.style.color = 'var(--bad)';
   }
   document.querySelectorAll('[data-sort-folder]').forEach(button => { button.disabled = true; });
   const next = document.getElementById('nextSort');
@@ -279,11 +279,11 @@ answerShortcut = function answerShortcutRefined(right) {
   if (right) {
     shortcutScore += 1;
     feedback.textContent = 'Giusto: hai abbinato l’azione alla scorciatoia. ✨';
-    feedback.style.color = '#42a679';
+    feedback.style.color = 'var(--ok)';
   } else {
     const expected = shortcutSequence[shortcutRound].key;
     feedback.textContent = `La combinazione corretta è ${expected}. Riprova a collegarla all’azione.`;
-    feedback.style.color = '#d07878';
+    feedback.style.color = 'var(--bad)';
   }
   document.querySelectorAll('[data-shortcut-answer]').forEach(button => { button.disabled = true; });
   const next = document.getElementById('nextShortcut');
